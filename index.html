@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Birthday Terminal</title>
+        <link rel="stylesheet" href="bdaystyle.css">
+    </head>
+    <body>
+        <div class="terminal">
+            <p>> Loading terminal...</p>
+            <p>> Analyzing user input...</p>
+            <p>> Descrypting birthday protocol...</p>
+            <p>> Welcome, Daddio. Please enter password for full access:</p>
+            <p>> You are driving a bus. At the first stop, 3 people get on the bus. At the second stop, 5 more get on. At the third stop, 2 get out and 4 get on. At the last stop, everybody gets out. How old is the bus driver?</p>
+            <p>> Enter "hint" if needed.</p>
+        </div>
+
+    <script>
+        const correctAnswer = "44";
+        let currentInputSpan = null;
+        let typedInput = "";
+        
+        function createInputLine() {
+            const terminal = document.querySelector(".terminal");
+            
+            const newLine = document.createElement("div");
+            newLine.classList.add("terminal-line")
+
+            const prompt = document.createElement("span");
+            prompt.textContent = "> ";
+            
+            const inputSpan = document.createElement("span");
+            inputSpan.id = "typedText";
+
+            const cursor = document.createElement("span");
+            cursor.classList.add("cursor");
+            cursor.textContent = "|";
+
+            newLine.appendChild(prompt);
+            newLine.appendChild(inputSpan);
+            newLine.appendChild(cursor);
+
+            terminal.appendChild(newLine);
+            terminal.scrollTop = terminal.scrollHeight;
+
+            currentInputSpan = inputSpan;
+        }
+        createInputLine();
+        
+        document.addEventListener("keydown", function (e) {
+            if (!currentInputSpan) return;
+
+            if (e.key === "Enter") {
+                const cleaned = typedInput.trim().toLowerCase();
+                if (cleaned === "hint") {
+                    typeLine("The first sentence says it all.");
+                } else if (cleaned === correctAnswer) {
+                    typeLine("CORRECT");
+                    typeLine("Dear Daddy,")
+                    typeLine("Happy Birthday! We hope you have an amazing birthday and enjoy the gift. You are the best dad anyone could ask for and we can't wait for another wonderful year with you. We all admire how hardworking, kind, smart, and awesome you are. We hope you know how outstanding you are, as a person and a dad.")
+                    typeLine("Love always,")
+                    typeLine("Liesl & Leah")
+                    return;
+                } else {
+                    typeLine("ERROR: Try again");
+                }
+            typedInput = "";
+            createInputLine();
+            } else if (e.key === "Backspace") {
+                typedInput = typedInput.slice(0, -1);
+            } else if (e.key.length === 1) {
+                typedInput += e.key;
+            }
+            
+            if (currentInputSpan) {
+                currentInputSpan.textContent = typedInput;
+            }
+        }) 
+
+        function printLine(text) {
+            const terminal = document.querySelector(".terminal");
+            const newLine = document.createElement("p");
+            newLine.textContent = "> " + text;
+            terminal.appendChild(newLine);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+        function typeLine(text) {
+            const terminal = document.querySelector(".terminal");
+            const newLine = document.createElement("p");
+            newLine.textContent = "> ";
+            terminal.appendChild(newLine);
+            let i = 0;
+            const typingInterval = setInterval(function () {
+                newLine.textContent += text[i];
+                i++;
+                if (i >= text.length) {
+                    clearInterval(typingInterval);
+                }
+            }, 50);
+        }
+    </script>
+
+    </body>
+
+</html>
